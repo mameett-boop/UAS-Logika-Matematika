@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logic Challenge - Aplikasi Zakat - UAS Kalkulator Zakat</title>
+  <link rel="stylesheet" href="style.css">
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🕌Logic Challenge - Aplikasi Zakat🕌</h1>
+      <h1>UAS Kalkulator Zakat</h1>
+      <div class="info-card">
+        <nav style="text-align:center; margin-bottom:20px;">
+  <a href="index.html">Kalkulator</a> |
+  <a href="about.html">About</a> |
+  <a href="panduan.html">Panduan</a> |
+  <a href="tabel.html">Tabel</a> |
+  <a href="algoritma.html">Algoritma</a> |
+  <a href="dalil.html">Dalil</a> |
+  <a href="hukum.html">Hukum</a>
+</nav>
+      </div>
+    </div>
+
+    <main id="content">
+        <section id="kalkulator" class="active">
+    <div class="content">
+      <div class="section">
+        <div class="section-title">📋 Pilih Jenis Zakat</div>
+        <select id="jenisZakat" onchange="tampilkanInput()">
+          <option value="">-- Pilih Jenis Zakat --</option>
+          <option value="mal">Zakat Mal (Harta)</option>
+          <option value="fitrah">Zakat Fitrah</option>
+        </select>
+      </div>
+
+      <!-- Input Zakat Mal -->
+      <div id="zakatMal" class="form-group" style="display:none;">
+        <h4>💰 Data Harta Zakat Mal</h4>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkEmas" onchange="toggle('Emas')">
+          <label for="chkEmas">Emas</label>
+          <input type="number" id="emas" placeholder="Gram" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkPerak" onchange="toggle('Perak')">
+          <label for="chkPerak">Perak</label>
+          <input type="number" id="perak" placeholder="Gram" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkUang" onchange="toggle('Uang')">
+          <label for="chkUang">Uang & Surat Berharga</label>
+          <input type="number" id="uang" placeholder="Rupiah" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkPertanian" onchange="toggle('Pertanian')">
+          <label for="chkPertanian">Pertanian</label>
+          <input type="number" id="pertanian" placeholder="Kg" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkPenghasilan" onchange="toggle('Penghasilan')">
+          <label for="chkPenghasilan">Penghasilan</label>
+          <input type="number" id="penghasilan" placeholder="Rupiah" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkPerniagaan" onchange="toggle('Perniagaan')">
+          <label for="chkPerniagaan">Perniagaan</label>
+          <input type="number" id="perniagaan" placeholder="Rupiah" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkPerternakan" onchange="toggle('Perternakan')">
+          <label for="chkPerternakan">Peternakan/Perikanan</label>
+          <input type="number" id="perternakan" placeholder="Ekor/Kg" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkPertambangan" onchange="toggle('Pertambangan')">
+          <label for="chkPertambangan">Pertambangan</label>
+          <input type="number" id="pertambangan" placeholder="Rupiah" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkInvestasi" onchange="toggle('Investasi')">
+          <label for="chkInvestasi">Investasi</label>
+          <input type="number" id="investasi" placeholder="Rupiah" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkTabungan" onchange="toggle('Tabungan')">
+          <label for="chkTabungan">Tabungan</label>
+          <input type="number" id="tabungan" placeholder="Rupiah" disabled>
+        </div>
+
+        <div class="checkbox-item">
+          <input type="checkbox" id="chkRikaz" onchange="toggle('Rikaz')">
+          <label for="chkRikaz">Rikaz (Harta Temuan)</label>
+          <input type="number" id="rikaz" placeholder="Rupiah" disabled>
+        </div>
+
+        <div class="input-wrapper">
+          <label class="label-text">⏱️ Lama Kepemilikan (Haul)</label>
+          <input type="number" class="input-field" id="haul" placeholder="Masukkan lama kepemilikan dalam tahun">
+        </div>
+
+        <button class="btn" onclick="hitungZakat()">🧮 Hitung Zakat Mal</button>
+      </div>
+
+      <!-- Input Zakat Fitrah -->
+      <div id="zakatFitrah" class="form-group" style="display:none;">
+        <h4>🍚 Data Zakat Fitrah</h4>
+        
+        <div class="input-wrapper">
+          <label class="label-text">👨‍👩‍👧‍👦 Jumlah Jiwa</label>
+          <input type="number" class="input-field" id="jiwa" placeholder="Jumlah anggota keluarga">
+        </div>
+
+        <div class="input-wrapper">
+          <label class="label-text">💵 Harga Beras per Kg</label>
+          <input type="number" class="input-field" id="hargaBeras" placeholder="Contoh: 15000">
+        </div>
+
+        <button class="btn" onclick="hitungZakat()">🧮 Hitung Zakat Fitrah</button>
+      </div>
+
+      <!-- Hasil Perhitungan -->
+      <div id="hasilCard" class="result-card">
+        <h3 id="hasilTitle"></h3>
+        <div class="result-details" id="argumen"></div>
+      </div>
+
+      <!-- Logika -->
+      <div id="logikaCard" class="logic-card">
+        <strong>🧩 Penjelasan Logika Matematika:</strong>
+        <p id="logika"></p>
+      </div>
+
+      <!-- Daftar Mustahik -->
+      <div class="form-group">
+        <h4>🤲 Pilih Golongan Mustahik (Penerima Zakat)</h4>
+        <div class="mustahik-grid">
+          <div class="mustahik-item">
+            <input type="checkbox" class="mustahik" value="Fakir" id="mFakir">
+            <label for="mFakir">Fakir</label>
+          </div>
+          <div class="mustahik-item">
+            <input type="checkbox" class="mustahik" value="Miskin" id="mMiskin">
+            <label for="mMiskin">Miskin</label>
+          </div>
+          <div class="mustahik-item">
+            <input type="checkbox" class="mustahik" value="Amil" id="mAmil">
+            <label for="mAmil">Amil</label>
+          </div>
+          <div class="mustahik-item">
+            <input type="checkbox" class="mustahik" value="Muallaf" id="mMuallaf">
+            <label for="mMuallaf">Muallaf</label>
+          </div>
+          <div class="mustahik-item">
+            <input type="checkbox" class="mustahik" value="Riqab" id="mRiqab">
+            <label for="mRiqab">Riqab</label>
+          </div>
+          <div class="mustahik-item">
+            <input type="checkbox" class="mustahik" value="Gharim" id="mGharim">
+            <label for="mGharim">Gharim</label>
+          </div>
+          <div class="mustahik-item">
+            <input type="checkbox" class="mustahik" value="Fi Sabilillah" id="mSabil">
+            <label for="mSabil">Fi Sabilillah</label>
+          </div>
+          <div class="mustahik-item">
+            <input type="checkbox" class="mustahik" value="Ibnu Sabil" id="mIbnu">
+            <label for="mIbnu">Ibnu Sabil</label>
+          </div>
+        </div>
+        <button class="btn" onclick="hitungPembagian()">📊 Hitung Pembagian Zakat</button>
+      </div>
+
+      <!-- Pembagian -->
+      <div id="pembagianCard" class="pembagian-card">
+        <div id="pembagian"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+  <script>
+    const KURS_EMAS = 2321000;
+    const KURS_PERAK = 9000;
+    const NISAB_EMAS = 85;
+    const NISAB_PERAK = 595;
+    const NISAB_PERTANIAN = 520;
+    const NISAB_PENGHASILAN = 85 * KURS_EMAS;
+    const NISAB_PERNIAGAAN = 85 * KURS_EMAS;
+    const NISAB_TABUNGAN = 85 * KURS_EMAS;
+    const PERSEN_ZAKAT = 0.025;
+    let totalZakat = 0;
+
+    function rupiah(angka) {
+      return angka.toLocaleString("id-ID");
+    }
+
+    function tampilkanInput() {
+      const jenis = document.getElementById("jenisZakat").value;
+      document.getElementById("zakatMal").style.display = jenis === "mal" ? "block" : "none";
+      document.getElementById("zakatFitrah").style.display = jenis === "fitrah" ? "block" : "none";
+      
+      document.getElementById("hasilCard").classList.remove("show");
+      document.getElementById("logikaCard").classList.remove("show");
+      document.getElementById("pembagianCard").classList.remove("show");
+    }
+
+    function toggle(jenis) {
+      const chk = document.getElementById("chk" + jenis);
+      const input = document.getElementById(jenis.toLowerCase());
+      input.disabled = !chk.checked;
+      if (!chk.checked) input.value = "";
+    }
+
+    function hitungZakat() {
+      const jenis = document.getElementById("jenisZakat").value;
+      let hasil = 0, argumen = "";
+
+      if (jenis === "mal") {
+        let haul = parseFloat(document.getElementById("haul").value) || 0;
+
+        const emas = parseFloat(document.getElementById("emas").value) || 0;
+        if (document.getElementById("chkEmas").checked && emas >= NISAB_EMAS && haul >= 1) {
+          const zakat = emas * KURS_EMAS * PERSEN_ZAKAT;
+          hasil += zakat;
+          argumen += `✅ Emas ${emas} gr → Wajib zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const perak = parseFloat(document.getElementById("perak").value) || 0;
+        if (document.getElementById("chkPerak").checked && perak >= NISAB_PERAK && haul >= 1) {
+          const zakat = perak * KURS_PERAK * PERSEN_ZAKAT;
+          hasil += zakat;
+          argumen += `✅ Perak ${perak} gr → Wajib zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const uang = parseFloat(document.getElementById("uang").value) || 0;
+        if (document.getElementById("chkUang").checked && uang >= NISAB_EMAS * KURS_EMAS && haul >= 1) {
+          const zakat = uang * PERSEN_ZAKAT;
+          hasil += zakat;
+          argumen += `✅ Uang & Surat Berharga Rp ${rupiah(uang)} → Wajib zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const pertanian = parseFloat(document.getElementById('pertanian').value) || 0;
+        if (document.getElementById('chkPertanian').checked && pertanian >= NISAB_PERTANIAN) {
+          const zakat = pertanian * 10000 * 0.05;
+          hasil += zakat;
+          argumen += `✅ Pertanian ${pertanian} kg → Zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const penghasilan = parseFloat(document.getElementById("penghasilan").value) || 0;
+        if (document.getElementById("chkPenghasilan").checked && penghasilan >= NISAB_PENGHASILAN) {
+          const zakat = penghasilan * PERSEN_ZAKAT;
+          hasil += zakat;
+          argumen += `✅ Penghasilan Rp ${rupiah(penghasilan)} → Zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const perniagaan = parseFloat(document.getElementById("perniagaan").value) || 0;
+        if (document.getElementById("chkPerniagaan").checked && perniagaan >= NISAB_PERNIAGAAN && haul >= 1) {
+          const zakat = perniagaan * PERSEN_ZAKAT;
+          hasil += zakat;
+          argumen += `✅ Perniagaan Rp ${rupiah(perniagaan)} → Zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const perternakan = parseFloat(document.getElementById("perternakan").value) || 0;
+        if (document.getElementById("chkPerternakan").checked && perternakan >= 40) {
+          const zakat = Math.floor(perternakan / 40) * 1 * KURS_EMAS;
+          hasil += zakat;
+          argumen += `✅ Peternakan ${perternakan} ekor → Zakat setara Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const pertambangan = parseFloat(document.getElementById("pertambangan").value) || 0;
+        if (document.getElementById("chkPertambangan").checked && pertambangan > 0) {
+          const zakat = pertambangan * PERSEN_ZAKAT;
+          hasil += zakat;
+          argumen += `✅ Pertambangan Rp ${rupiah(pertambangan)} → Zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const investasi = parseFloat(document.getElementById("investasi").value) || 0;
+        if (document.getElementById("chkInvestasi").checked && investasi > 0 && haul >= 1) {
+          const zakat = investasi * 0.10;
+          hasil += zakat;
+          argumen += `✅ Investasi Rp ${rupiah(investasi)} → Zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const tabungan = parseFloat(document.getElementById("tabungan").value) || 0;
+        if (document.getElementById("chkTabungan").checked && tabungan >= NISAB_TABUNGAN && haul >= 1) {
+          const zakat = tabungan * PERSEN_ZAKAT;
+          hasil += zakat;
+          argumen += `✅ Tabungan Rp ${rupiah(tabungan)} → Zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        const rikaz = parseFloat(document.getElementById("rikaz").value) || 0;
+        if (document.getElementById("chkRikaz").checked && rikaz > 0) {
+          const zakat = rikaz * 0.20;
+          hasil += zakat;
+          argumen += `✅ Rikaz Rp ${rupiah(rikaz)} → Zakat Rp ${rupiah(zakat)}<br>`;
+        }
+
+        totalZakat = hasil;
+        document.getElementById("hasilTitle").innerHTML = `💰 Total Zakat Mal: Rp ${rupiah(hasil)}`;
+        document.getElementById("argumen").innerHTML = argumen || "Belum ada harta yang wajib dizakati.";
+        document.getElementById("logika").innerHTML =
+          "Hukum logika pada Zakat Mal menggunakan konjungsi (AND) untuk memastikan dua kondisi (nisab ∧ haul) terpenuhi, disjungsi (OR) untuk beberapa harta, dan negasi (NOT) untuk meniadakan kewajiban jika syarat tidak terpenuhi.";
+        
+      } else if (jenis === "fitrah") {
+        const jiwa = parseFloat(document.getElementById("jiwa").value) || 0;
+        const hargaBeras = parseFloat(document.getElementById("hargaBeras").value) || 0;
+        const totalBeras = jiwa * 2.5 * hargaBeras;
+        totalZakat = totalBeras;
+        document.getElementById("hasilTitle").innerHTML = `🍚 Total Zakat Fitrah: Rp ${rupiah(totalBeras)}`;
+        document.getElementById("argumen").innerHTML = `✅ ${jiwa} jiwa × 2.5 kg × Rp ${rupiah(hargaBeras)}/kg`;
+        document.getElementById("logika").innerHTML =
+          "Hukum logika pada Zakat Fitrah menggunakan implikasi (→): jika seseorang hidup sampai malam Idul Fitri maka wajib zakat fitrah.";
+      } else {
+        alert("Pilih jenis zakat terlebih dahulu!");
+        return;
+      }
+
+      document.getElementById("hasilCard").classList.add("show");
+      document.getElementById("logikaCard").classList.add("show");
+    }
+
+    function hitungPembagian() {
+      const mustahikCheckboxes = Array.from(document.querySelectorAll(".mustahik"));
+      const selected = mustahikCheckboxes.filter(c => c.checked).map(c => c.value);
+
+      if (selected.length === 0) {
+        alert("Pilih minimal satu golongan mustahik!");
+        return;
+      }
+
+      if (totalZakat === 0) {
+        alert("Hitung total zakat terlebih dahulu!");
+        return;
+      }
+
+      const bagianPerOrang = totalZakat / selected.length;
+      let output = `<h3>📊 Pembagian kepada ${selected.length} golongan:</h3>`;
+      
+      selected.forEach(m => {
+        output += `<div class="pembagian-item"><span>${m}</span><strong>Rp ${rupiah(bagianPerOrang)}</strong></div>`;
+      });
+
+      output += `<div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.3); border-radius: 10px; text-align: center;"><strong>Total: Rp ${rupiah(totalZakat)}</strong> (dibagi rata)</div>`;
+
+      document.getElementById("pembagian").innerHTML = output;
+      document.getElementById("pembagianCard").classList.add("show");
+      
+      document.getElementById("logika").innerHTML +=
+        "<br><br>Logika himpunan digunakan di sini: himpunan mustahik yang terpilih adalah subset dari 8 golongan utama, dan pembagian dilakukan secara proporsional berdasarkan kombinasi subset terpilih.";
+    }
+  </script>
+</body>
+</html>
